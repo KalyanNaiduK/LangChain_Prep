@@ -24,5 +24,4 @@ tools = [TavilySearch(max_results=1),triple]
 llm_with_tools = ChatOpenAI(model="gpt-5",temperature=0).bind_tools(tools)
 
 
-reponse = llm_with_tools.invoke([{"role":"user","content":"What is a math problem ?"}])
-print("")
+# reponse = llm_with_tools.invoke([{"role":"user","content":"can you search for weather of san diego today .."}])
