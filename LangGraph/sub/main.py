@@ -29,3 +29,9 @@ flow.add_edge(ACT,AGENT_REASON)
 
 compiled_flow = flow.compile()
 compiled_flow.get_graph().draw_mermaid_png(output_file_path="graph_design.png")
+
+def RunGraph(msg:str):
+    response = compiled_flow.invoke({"messages":[HumanMessage(content=msg)]})
+    return response["messages"][LAST].content
+
+print(RunGraph("What is the Temperature in Chicago and triple it."))
